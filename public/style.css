@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f1020;color:#f3f3f8}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.1rem}
+.card{background:#1b1c33;border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;margin:12px 0 4px;font-size:.9rem;color:#b9bad6}
+input,select,textarea,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #3a3b63;background:#10112a;color:#fff}
+textarea{min-height:120px}button{background:#7c5cff;border:0;font-weight:600;margin-top:12px;cursor:pointer}
+button.sek{background:#2c2d50}button.bahaya{background:#e5484d}button.ok{background:#2fb35a}button:disabled{opacity:.5}
+.err{color:#ff8b8b;margin:8px 0}.muted{color:#9a9bc0;font-size:.9rem}
+video,canvas.pratinjau,img.foto{width:100%;border-radius:12px;background:#000}
+.qr svg{width:100%;max-width:300px;background:#fff;padding:8px;border-radius:12px;display:block;margin:10px auto}
+.hasil{border-radius:16px;padding:18px;text-align:center;margin:14px 0}.hasil.ok{background:#14532d}.hasil.merah{background:#7f1d1d}
+.hasil h2{font-size:1.6rem;margin:.2em 0}.hasil img{max-width:240px;border-radius:12px;margin:8px auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:6px 4px;border-bottom:1px solid #2c2d50;text-align:left}
+.stat{display:flex;gap:8px;flex-wrap:wrap}.stat div{flex:1;min-width:70px;background:#10112a;border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:1.3rem}
+.hidden{display:none}
