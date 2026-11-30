@@ -1,15 +1,40 @@
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f1020;color:#f3f3f8}
-main{max-width:480px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.1rem}
-.card{background:#1b1c33;border-radius:14px;padding:16px;margin:14px 0}
-label{display:block;margin:12px 0 4px;font-size:.9rem;color:#b9bad6}
-input,select,textarea,button{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #3a3b63;background:#10112a;color:#fff}
-textarea{min-height:120px}button{background:#7c5cff;border:0;font-weight:600;margin-top:12px;cursor:pointer}
-button.sek{background:#2c2d50}button.bahaya{background:#e5484d}button.ok{background:#2fb35a}button:disabled{opacity:.5}
-.err{color:#ff8b8b;margin:8px 0}.muted{color:#9a9bc0;font-size:.9rem}
-video,canvas.pratinjau,img.foto{width:100%;border-radius:12px;background:#000}
-.qr svg{width:100%;max-width:300px;background:#fff;padding:8px;border-radius:12px;display:block;margin:10px auto}
-.hasil{border-radius:16px;padding:18px;text-align:center;margin:14px 0}.hasil.ok{background:#14532d}.hasil.merah{background:#7f1d1d}
-.hasil h2{font-size:1.6rem;margin:.2em 0}.hasil img{max-width:240px;border-radius:12px;margin:8px auto;display:block}
-table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:6px 4px;border-bottom:1px solid #2c2d50;text-align:left}
-.stat{display:flex;gap:8px;flex-wrap:wrap}.stat div{flex:1;min-width:70px;background:#10112a;border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:1.3rem}
-.hidden{display:none}
+:root{--bg:#0e0f1f;--kartu:#1a1b33;--garis:#33355e;--teks:#f4f4fb;--redup:#a3a5c8;--utama:#7c5cff;--hijau:#1f9d55;--merah:#d93a40;--kuning:#e0a526}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--teks);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+main.lebar{max-width:980px}
+h1{font-size:1.45rem;margin:.2em 0}h2{font-size:1.1rem;margin:.2em 0 .6em}
+.kartu{background:var(--kartu);border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;margin:14px 0 6px;font-size:.92rem;color:var(--redup)}
+input,select,textarea,button{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--garis);background:#0f1030;color:var(--teks)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--utama);outline-offset:1px}
+textarea{min-height:140px;resize:vertical}
+button{background:var(--utama);border:0;font-weight:650;margin-top:12px;cursor:pointer;min-height:48px}
+button.kedua{background:#2b2d55}button.hijau{background:var(--hijau)}button.merah{background:var(--merah)}
+button.kecil{width:auto;min-height:0;padding:6px 10px;margin:2px;font-size:.82rem;font-weight:600}
+button:disabled{opacity:.55;cursor:wait}
+a{color:#b4a5ff}
+.galat{color:#ff9b9b;margin:10px 0 0;min-height:1em}
+.redup{color:var(--redup);font-size:.9rem}
+.tersembunyi{display:none!important}
+video,canvas.foto,img.foto{width:100%;border-radius:14px;background:#000;display:block}
+video.cermin{transform:scaleX(-1)}
+.qr{background:#fff;border-radius:16px;padding:10px;max-width:320px;margin:12px auto}
+.qr img{width:100%;display:block}
+.tengah{text-align:center}
+.label-kat{display:inline-block;background:var(--kuning);color:#1b1300;font-weight:800;padding:2px 10px;border-radius:999px;font-size:.85rem}
+.hasil{border-radius:18px;padding:18px;text-align:center;margin:14px 0}
+.hasil.ok{background:#11532d}.hasil.tolak{background:#7c1d1f}
+.hasil h2{font-size:1.7rem;margin:.1em 0 .3em;letter-spacing:.02em}
+.hasil .nama{font-size:1.3rem;font-weight:700}
+.hasil img{max-width:280px;width:100%;border-radius:14px;margin:12px auto;display:block;border:4px solid #fff}
+.statistik{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.statistik div{background:#0f1030;border-radius:12px;padding:10px 4px;text-align:center;font-size:.8rem;color:var(--redup)}
+.statistik b{display:block;font-size:1.35rem;color:var(--teks)}
+.tabel{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:top}
+th{color:var(--redup);font-weight:600}
+code{background:#0f1030;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.baris{display:flex;gap:8px;align-items:center}.baris>*{flex:1}
+@media (max-width:560px){.statistik{grid-template-columns:repeat(3,1fr)}}

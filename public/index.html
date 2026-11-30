@@ -1,35 +1,55 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Registrasi Tamu</title><link rel="stylesheet" href="/style.css"></head><body><main>
-<h1 id="judul">Registrasi Tamu Undangan</h1><p class="muted" id="sub">Masukkan kode undangan Anda.</p>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registrasi Tamu Undangan</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1 id="judul">Registrasi Tamu Undangan</h1>
+  <p class="redup" id="subjudul">Masukkan kode undangan yang Anda terima.</p>
 
-<section id="langkah1" class="card">
-  <label for="kode">Kode undangan</label>
-  <input id="kode" placeholder="XXXX-XXXX" autocapitalize="characters" autocomplete="off">
-  <div class="err" id="err1"></div>
-  <button id="btnCek">Lanjut</button>
-</section>
+  <!-- Langkah 1: kode undangan -->
+  <section id="l1" class="kartu">
+    <label for="kode">Kode undangan</label>
+    <input id="kode" placeholder="Contoh: K7M2-QX9P" autocapitalize="characters" autocomplete="off" spellcheck="false">
+    <p class="galat" id="galat1"></p>
+    <button id="tombolCek">Lanjut</button>
+  </section>
 
-<section id="langkah2" class="card hidden">
-  <p>Halo, <b id="nama"></b></p>
-  <label for="hp">Nomor HP</label><input id="hp" type="tel" placeholder="08xxxxxxxxxx">
-  <label for="rsvp">Konfirmasi kehadiran</label>
-  <select id="rsvp"><option value="yes">Ya, saya akan hadir</option><option value="no">Maaf, saya tidak bisa hadir</option></select>
-  <div id="blokFoto">
-    <label>Foto wajah (wajib, untuk dicocokkan di gerbang VIP)</label>
-    <video id="vid" autoplay playsinline muted></video>
-    <canvas id="cv" class="pratinjau hidden"></canvas>
-    <input id="fileFoto" type="file" accept="image/*" capture="user" class="hidden">
-    <button id="btnAmbil" class="sek" type="button">Ambil foto</button>
-    <p class="muted">Wajah menghadap kamera, tanpa masker/kacamata hitam.</p>
-  </div>
-  <div class="err" id="err2"></div>
-  <button id="btnDaftar">Kirim registrasi</button>
-</section>
+  <!-- Langkah 2: konfirmasi + foto -->
+  <section id="l2" class="kartu tersembunyi">
+    <p>Yth. <b id="nama"></b> <span id="kategori" class="label-kat"></span></p>
+    <label for="rsvp">Konfirmasi kehadiran</label>
+    <select id="rsvp">
+      <option value="yes">Ya, saya akan hadir</option>
+      <option value="no">Maaf, saya tidak bisa hadir</option>
+    </select>
+    <div id="blokHadir">
+      <label for="hp">Nomor HP / WhatsApp</label>
+      <input id="hp" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel">
+      <label>Foto wajah <span class="redup">(wajib — dicocokkan petugas di gerbang VIP)</span></label>
+      <video id="video" class="cermin" autoplay playsinline muted></video>
+      <canvas id="kanvas" class="foto tersembunyi"></canvas>
+      <input id="fileFoto" type="file" accept="image/*" capture="user" class="tersembunyi">
+      <button id="tombolFoto" class="kedua" type="button">📸 Ambil foto</button>
+      <p class="redup">Wajah lurus ke kamera, cahaya cukup, tanpa masker/kacamata hitam/topi.</p>
+    </div>
+    <p class="galat" id="galat2"></p>
+    <button id="tombolKirim">Kirim registrasi</button>
+  </section>
 
-<section id="langkah3" class="card hidden">
-  <h2 id="hasilJudul"></h2>
-  <div class="qr" id="qrBox"></div>
-  <p class="muted" id="hasilCatatan"></p>
-</section>
+  <!-- Langkah 3: hasil / QR -->
+  <section id="l3" class="kartu tengah tersembunyi">
+    <h2 id="hasilJudul"></h2>
+    <p id="hasilNama" class="tersembunyi"><b id="namaQr"></b> <span id="katQr" class="label-kat"></span></p>
+    <div class="qr tersembunyi" id="kotakQr"><img id="gambarQr" alt="QR masuk"></div>
+    <p id="hasilCatatan" class="redup"></p>
+    <a id="unduhQr" class="tersembunyi" download="QR-masuk.png"><button class="kedua" type="button">⬇️ Simpan QR ke galeri</button></a>
+  </section>
 </main>
-<script src="/guest.js"></script></body></html>
+<script src="/tamu.js"></script>
+</body>
+</html>

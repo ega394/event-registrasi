@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gerbang VIP — Scan QR</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <h1>Gerbang VIP</h1>
+  <section id="layarLogin" class="kartu tersembunyi">
+    <h2>Login petugas</h2>
+    <form id="formLogin">
+      <label for="sandi">Kata sandi</label>
+      <input id="sandi" type="password" autocomplete="current-password" required>
+      <p class="galat" id="galatLogin"></p>
+      <button type="submit">Masuk</button>
+    </form>
+  </section>
+  <div id="isiHalaman" class="tersembunyi">
+    <div class="baris">
+      <input id="namaPos" placeholder="Nama pos, misal: Pintu VIP 1">
+      <button id="tombolKeluar" class="kedua kecil" type="button" style="flex:0">Keluar</button>
+    </div>
+    <div id="kotakKamera" style="margin-top:12px">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="kanvas" class="tersembunyi"></canvas>
+      <p class="redup tengah" id="statusKamera">Menyalakan kamera…</p>
+    </div>
+    <div id="hasil"></div>
+    <details class="kartu">
+      <summary>⌨️ Periksa manual (bila kamera/QR bermasalah)</summary>
+      <p class="redup">Ketik kode undangan tamu (contoh K7M2-QX9P). Tetap cocokkan wajah dengan foto.</p>
+      <input id="isiManual" placeholder="Kode undangan" autocapitalize="characters" autocomplete="off">
+      <button id="tombolManual" class="kedua" type="button">Periksa</button>
+    </details>
+  </div>
+</main>
+<script src="/jsqr.js"></script>
+<script src="/staf.js"></script>
+<script src="/gerbang.js"></script>
+</body>
+</html>
