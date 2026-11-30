@@ -1,0 +1,16 @@
+{
+  "name": "event-registrasi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Registrasi tamu event: kode undangan, foto wajah, QR sekali pakai untuk gerbang VIP",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.4",
+    "qrcode": "^1.5.4"
+  }
+}

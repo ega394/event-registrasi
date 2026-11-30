@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Registrasi Tamu</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="lebar">
+  <h1>Admin Registrasi Tamu</h1>
+  <section id="layarLogin" class="kartu tersembunyi">
+    <h2>Login petugas</h2>
+    <form id="formLogin">
+      <label for="sandi">Kata sandi</label>
+      <input id="sandi" type="password" autocomplete="current-password" required>
+      <p class="galat" id="galatLogin"></p>
+      <button type="submit">Masuk</button>
+    </form>
+  </section>
+  <div id="isiHalaman" class="tersembunyi">
+    <section class="kartu">
+      <h2>1. Event</h2>
+      <div class="baris">
+        <select id="pilihEvent"></select>
+        <button id="tombolKeluar" class="kedua kecil" type="button" style="flex:0">Keluar</button>
+      </div>
+      <details style="margin-top:10px">
+        <summary>➕ Buat event baru</summary>
+        <label for="namaEvent">Nama event</label>
+        <input id="namaEvent" placeholder="Contoh: Konser Amal Tarakan 2026">
+        <label for="tanggalEvent">Tanggal &amp; tempat</label>
+        <input id="tanggalEvent" placeholder="Contoh: Sabtu, 12 Desember 2026 — GOR Tarakan">
+        <button id="tombolBuatEvent" type="button">Simpan event</button>
+      </details>
+    </section>
+
+    <section class="kartu">
+      <h2>2. Tambah tamu undangan</h2>
+      <p class="redup">Satu baris = satu tamu. Tambahkan kategori setelah koma bila perlu (bawaan: VIP). Bisa ditempel langsung dari Excel (kolom nama).</p>
+      <textarea id="daftarNama" placeholder="Budi Santoso, VVIP&#10;Siti Aminah&#10;Andi Wijaya, VIP"></textarea>
+      <button id="tombolTambah" type="button">Buatkan kode undangan</button>
+      <p class="galat" id="galatTambah"></p>
+    </section>
+
+    <section class="kartu">
+      <h2>3. Daftar &amp; status tamu</h2>
+      <div class="statistik" id="statistik"></div>
+      <div class="baris" style="margin-top:12px">
+        <input id="cari" placeholder="🔎 Cari nama / kode">
+        <button id="tombolCsv" class="kedua" type="button" style="margin-top:0">⬇️ Unduh Excel (CSV)</button>
+      </div>
+      <p class="redup">Halaman tamu: <code id="linkUtama"></code> · Gerbang: <a href="/gerbang">/gerbang</a> · Diperbarui otomatis tiap 15 detik.</p>
+      <div class="tabel">
+        <table>
+          <thead><tr><th>Nama</th><th>Kode</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="isiTabel"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/staf.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
